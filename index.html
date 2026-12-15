@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ATF To-Do List — NEXORA</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="top-header">
+      <div class="header-top-row">
+        <span class="team-pill">NEXORA • ATF</span>
+        <span id="active-list-badge" class="list-badge">No list selected</span>
+      </div>
+      <h1>Task &amp; Item Workspace</h1>
+      <p class="subtitle">Manage, prioritize, and track items inside your active list</p>
+    </header>
+
+    <!-- Hook container for Team Lead's Auth & Lists UI -->
+    <div id="auth-mount"></div>
+    <div id="lists-mount"></div>
+
+    <!-- Focused Items Section -->
+    <section id="items-section" class="items-panel" aria-label="List Items">
+      <form id="item-form" class="item-composer" autocomplete="off">
+        <label for="item-input" class="sr-only">New item title</label>
+        <input
+          type="text"
+          id="item-input"
+          placeholder="Add an item to the selected list..."
+          required
+        />
+
+        <label for="item-priority" class="sr-only">Priority</label>
+        <select id="item-priority">
+          <option value="medium" selected>Medium</option>
+          <option value="high">High</option>
+          <option value="low">Low</option>
+        </select>
+
+        <button type="submit" id="item-submit-btn" class="btn-accent">Add Item</button>
+      </form>
+
+      <div class="toolbar">
+        <div class="filter-group" role="tablist" aria-label="Filter items">
+          <button type="button" class="filter-pill is-active" data-filter="all">All</button>
+          <button type="button" class="filter-pill" data-filter="active">Active</button>
+          <button type="button" class="filter-pill" data-filter="completed">Completed</button>
+        </div>
+        <span id="items-remaining" class="remaining-count">0 remaining</span>
+      </div>
+
+      <ul id="items-list" class="items-list"></ul>
+
+      <div class="items-footer">
+        <button type="button" id="clear-completed-btn" class="btn-ghost-danger">
+          Clear Completed
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <script src="config.js"></script>
+  <!-- Load Team Lead's auth & lists scripts here, then items.js -->
+  <script src="items.js"></script>
+</body>
+</html>
