@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEXORA — ATF To-Do List</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app-container">
+    <header class="app-header">
+      <div class="brand-badge">NEXORA • ATF</div>
+      <h1>Team Task Tracker</h1>
+      <p class="subtitle">Warm-up build for sprint coordination & daily deliverables</p>
+    </header>
+
+    <form id="task-form" class="task-form" autocomplete="off">
+      <input
+        type="text"
+        id="task-input"
+        placeholder="Add a task (e.g., Push MIRAA questionnaire)..."
+        required
+      />
+      <select id="priority-select" aria-label="Task Priority">
+        <option value="medium">Medium</option>
+        <option value="high">High</option>
+        <option value="low">Low</option>
+      </select>
+      <button type="submit" class="btn-primary">Add</button>
+    </form>
+
+    <section class="controls">
+      <div class="filters" role="tablist">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="active">Active</button>
+        <button class="filter-btn" data-filter="completed">Completed</button>
+      </div>
+      <span id="task-counter" class="task-counter">0 tasks left</span>
+    </section>
+
+    <ul id="task-list" class="task-list"></ul>
+
+    <footer class="app-footer">
+      <button id="clear-completed" class="btn-text">Clear Completed</button>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
