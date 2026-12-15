@@ -1,1 +1,0 @@
-let authMode = "signin"; // "signin" | 
