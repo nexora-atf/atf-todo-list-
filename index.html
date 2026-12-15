@@ -3,48 +3,85 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NEXORA — ATF To-Do List</title>
+  <title>ATF To-Do List — NEXORA</title>
   <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
   <main class="app-container">
     <header class="app-header">
       <div class="brand-badge">NEXORA • ATF</div>
-      <h1>Team Task Tracker</h1>
-      <p class="subtitle">Warm-up build for sprint coordination & daily deliverables</p>
+      <h1>ATF To-Do List</h1>
+      <p class="subtitle">Accounts, lists, and items powered by Supabase</p>
     </header>
 
-    <form id="task-form" class="task-form" autocomplete="off">
-      <input
-        type="text"
-        id="task-input"
-        placeholder="Add a task (e.g., Push MIRAA questionnaire)..."
-        required
-      />
-      <select id="priority-select" aria-label="Task Priority">
-        <option value="medium">Medium</option>
-        <option value="high">High</option>
-        <option value="low">Low</option>
-      </select>
-      <button type="submit" class="btn-primary">Add</button>
-    </form>
-
-    <section class="controls">
-      <div class="filters" role="tablist">
-        <button class="filter-btn active" data-filter="all">All</button>
-        <button class="filter-btn" data-filter="active">Active</button>
-        <button class="filter-btn" data-filter="completed">Completed</button>
+    <!-- Auth Section -->
+    <section id="auth-section" class="auth-card">
+      <div class="auth-tabs">
+        <button id="tab-signin" class="tab-btn active" type="button">Sign In</button>
+        <button id="tab-signup" class="tab-btn" type="button">Sign Up</button>
       </div>
-      <span id="task-counter" class="task-counter">0 tasks left</span>
+
+      <form id="auth-form" class="auth-form">
+        <input type="email" id="auth-email" placeholder="Email address" required />
+        <input type="password" id="auth-password" placeholder="Password (min 6 chars)" minlength="6" required />
+        <button type="submit" id="auth-submit" class="btn-primary">Sign In</button>
+      </form>
+      <p id="auth-message" class="status-msg"></p>
     </section>
 
-    <ul id="task-list" class="task-list"></ul>
+    <!-- Main App Section (Shown when signed in) -->
+    <section id="app-section" class="hidden">
+      <div class="user-bar">
+        <span id="user-email" class="user-email"></span>
+        <button id="sign-out-btn" class="btn-secondary" type="button">Sign Out</button>
+      </div>
 
-    <footer class="app-footer">
-      <button id="clear-completed" class="btn-text">Clear Completed</button>
-    </footer>
+      <!-- Lists Management -->
+      <div class="lists-box">
+        <form id="list-form" class="inline-form">
+          <input type="text" id="list-input" placeholder="New list name (e.g., MIRAA Research)..." required />
+          <button type="submit" class="btn-secondary">+ List</button>
+        </form>
+
+        <div class="list-selector-row">
+          <label for="list-select" class="sr-only">Active List</label>
+          <select id="list-select"></select>
+          <button id="delete-list-btn" class="btn-danger-sm" type="button">Delete List</button>
+        </div>
+      </div>
+
+      <!-- Task Form -->
+      <form id="task-form" class="task-form" autocomplete="off">
+        <input type="text" id="task-input" placeholder="Add a to-do item..." required />
+        <select id="priority-select" aria-label="Task Priority">
+          <option value="medium">Medium</option>
+          <option value="high">High</option>
+          <option value="low">Low</option>
+        </select>
+        <button type="submit" class="btn-primary">Add</button>
+      </form>
+
+      <!-- Filters & Counter -->
+      <div class="controls">
+        <div class="filters">
+          <button class="filter-btn active" data-filter="all" type="button">All</button>
+          <button class="filter-btn" data-filter="active" type="button">Active</button>
+          <button class="filter-btn" data-filter="completed" type="button">Completed</button>
+        </div>
+        <span id="task-counter" class="task-counter">0 left</span>
+      </div>
+
+      <!-- Items List -->
+      <ul id="task-list" class="task-list"></ul>
+
+      <div class="app-footer">
+        <button id="clear-completed" class="btn-text" type="button">Clear Completed</button>
+      </div>
+    </section>
   </main>
 
+  <script src="config.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
