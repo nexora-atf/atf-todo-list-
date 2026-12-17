@@ -1,5 +1,5 @@
 "use client";
-import { useCallback, useEffect, useState } from "react";
+import { Suspense, useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import createClient from "@/lib/supabase/client";
@@ -8,7 +8,7 @@ import Header from "@/components/Header";
 
 type Item = { id: number; text: string; done: boolean };
 
-export default function ListPage() {
+function ListContent() {
   const user = useRequireUser();
   const listId = Number(useParams<{ id: string }>().id);
   const [listName, setListName] = useState("");
@@ -33,7 +33,6 @@ export default function ListPage() {
   }, [listId]);
 
   useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect
     if (user) load();
   }, [user, load]);
 
@@ -126,5 +125,12 @@ export default function ListPage() {
         </ul>
       </main>
     </>
+  );
+}
+export default function ListPage() {
+  return (
+    <Suspense fallback={<p className="muted">Loading...</p>}>
+      <ListContent />
+    </Suspense>
   );
 }
